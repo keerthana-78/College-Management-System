@@ -1,0 +1,322 @@
+/* Base reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f3f3f3;
+    color: #222;
+}
+
+/* App layout */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(135deg, #172a4f, #203560);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.logo {
+    font-size: 34px;
+}
+
+.school-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.school-title {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+}
+
+.school-sub {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.nav-icon {
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.logout {
+    display: block;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.logout:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    overflow: auto;
+}
+
+/* Sidebar toggle */
+.sidebar-toggle {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 24px;
+    left: 318px;
+    transform: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: none;
+    color: #2c4266;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background: #fdfdfd;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+    transform: scale(1.02);
+}
+
+.sidebar-toggle span {
+    display: block;
+    width: 20px;
+    height: 3px;
+    margin: 2.5px 0;
+    background: currentColor;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Collapse behavior */
+.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+}
+
+.sidebar-collapsed .main-content {
+    margin-left: 0;
+}
+
+.sidebar-collapsed .sidebar-toggle {
+    left: 20px;
+    transform: none;
+}
+
+.sidebar-collapsed .sidebar-toggle:hover {
+    transform: scale(1.05);
+}
+
+/* HEADER */
+.header_section {
+    background: linear-gradient(135deg, #5b2be0, #7a3de2);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.college_logo {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.header_section h1 {
+    font-size: 40px;
+    letter-spacing: 2px;
+}
+
+.header_section p {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+/* PORTAL */
+.portal_container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.portal_container h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.portal_container p {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* LOGIN BOXES */
+.login_boxes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.login_card {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.login_card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+.login_card label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.login_card input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.login_card button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #5b2be0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login_card button:hover {
+    background: #4a22c7;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 992px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 16px;
+    }
+
+    .sidebar-header {
+        flex: 1;
+        gap: 10px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 10px;
+    }
+
+    .nav-item {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+        top: 20px;
+        left: auto;
+        right: 20px;
+        transform: none;
+        width: 44px;
+        height: 44px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .login_boxes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .login_card {
+        width: 90%;
+    }
+}

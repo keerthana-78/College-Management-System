@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="student_logout.css">
+    <title>Logout</title>
+</head>
+
+<body>
+
+    <!-- Bubbles for Background Effect -->
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+    <div class="bubble bubble-4"></div>
+    <div class="bubble bubble-5"></div>
+
+    <div class="clay-card">
+
+        <!-- Confirmation Prompt -->
+        <div id="prompt-section">
+            <div class="icon-wrapper">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#747df3" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    style="filter: drop-shadow(3px 5px 2px rgba(116, 125, 243, 0.4)); stroke: #1a1a1a;">
+                    <path d="M10 3H6a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h4M16 17l5-5-5-5M21 12H9" stroke-width="2" />
+                    <!-- Decorative back plane to mimic clay icon from image 1 -->
+                    <rect x="4" y="5" width="6" height="14" fill="#747df3" opacity="0.4" stroke="none" />
+                </svg>
+            </div>
+            <h2>You're leaving...<br>Are you sure?</h2>
+            <br>
+            <button class="btn btn-blue" onclick="handleCancel()">No, Return to my Dashboard</button>
+            <button class="btn btn-outline" onclick="handleLogout()">Yes, Log Me Out</button>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-section">
+            <div class="icon-wrapper">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="#1a1a1a" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 22H6C4.89543 22 4 21.1046 4 20V4C4 2.89543 4.89543 2 6 2H10" stroke="#1a1a1a"
+                        stroke-width="2" stroke-linecap="round" fill="none" />
+                    <path d="M15 17L20 12L15 7" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M20 12H9" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <circle cx="14" cy="12" r="3" fill="#1a1a1a" />
+                </svg>
+            </div>
+            <h2>Logout Successful</h2>
+            <p class="success-text">You have been successfully logged out.</p>
+            <a href="../../authentication/student_login/student_login.html"></a>
+
+        </div>
+
+    </div>
+
+    <script>
+    function handleLogout() {
+        const promptSection = document.getElementById('prompt-section');
+        const successSection = document.getElementById('success-section');
+
+        promptSection.classList.add('fade-out');
+
+        setTimeout(() => {
+            promptSection.style.display = 'none';
+            successSection.style.display = 'block';
+
+            setTimeout(() => {
+                successSection.classList.add('fade-in');
+            }, 50);
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = '../../authentication/student_login/student_login.html';
+            }, 2000);
+
+        }, 300);
+    }
+
+    function handleCancel() {
+        // ✅ Direct redirect (professional)
+        window.location.href = '../student_dashboard/student_dashboard.php';
+    }
+    </script>
+</body>
+
+</html> 

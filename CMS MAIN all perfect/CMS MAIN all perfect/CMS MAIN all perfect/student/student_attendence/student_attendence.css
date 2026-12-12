@@ -1,0 +1,227 @@
+:root {
+    --bg-color: #f1f4f9;
+    --clay-bg: #f1f4f9;
+    --clay-shadow-out: 8px 8px 16px rgba(200, 210, 225, 0.4), -8px -8px 16px #ffffff;
+    --clay-shadow-in: inset 4px 4px 8px #ffffff, inset -4px -4px 8px #d1d9e6;
+    --accent-color: #3b82f6;
+    --present-color: #d1fae5;
+    --absent-color: #fee2e2;
+    --text-color: #1e293b;
+}
+
+/* ===== LAYOUT ===== */
+.container-wide {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
+.clay-header {
+    background: var(--clay-bg);
+    padding: 1.5rem;
+    border-radius: 25px;
+    box-shadow: var(--clay-shadow-out);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.clay-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+/* ===== NAV ===== */
+.hierarchy-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.clay-divider {
+    width: 2px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 0 0.5rem;
+}
+
+.login-sim label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+    color: var(--accent-color);
+}
+
+.clay-select-wrapper {
+    background: var(--clay-bg);
+    border-radius: 12px;
+    box-shadow: var(--clay-shadow-out);
+    padding: 0.4rem 0.8rem;
+}
+
+select {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    outline: none;
+    cursor: pointer;
+}
+
+/* ===== CARD ===== */
+.clay-card {
+    background: var(--clay-bg);
+    padding: 2rem;
+    border-radius: 30px;
+    box-shadow: var(--clay-shadow-out);
+}
+
+/* ===== SUMMARY ===== */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.clay-stat-card {
+    background: var(--clay-bg);
+    padding: 1.2rem;
+    border-radius: 20px;
+    box-shadow: var(--clay-shadow-out);
+    text-align: center;
+}
+
+.clay-stat-card h3 {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--accent-color);
+    opacity: 0.8;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* ===== GRID CONTAINER ===== */
+.grid-container {
+    width: 100%;
+    background: var(--clay-bg);
+    border-radius: 20px;
+    box-shadow: var(--clay-shadow-in);
+    overflow-x: auto;   /* 🔥 horizontal scroll */
+    overflow-y: auto;
+    max-height: 500px;
+    display: block;
+}
+
+/* ===== TABLE ===== */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;   /* 🔥 prevents compression */
+    min-width: 100%;
+}
+
+/* ===== CELLS ===== */
+th,
+td {
+    padding: 0.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    min-width: 45px;
+    white-space: nowrap;   /* 🔥 prevents wrapping */
+}
+
+/* ===== HEADER CELLS ===== */
+th {
+    background: var(--clay-bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* ===== STICKY COLUMN ===== */
+.sticky-col {
+    position: sticky;
+    left: 0;
+    background: var(--clay-bg) !important;
+    z-index: 20;
+    text-align: left;
+    min-width: 150px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+thead .sticky-col {
+    z-index: 30;
+}
+
+/* ===== STATUS DOT ===== */
+.status-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin: 0 auto;
+    box-shadow: var(--clay-shadow-out);
+}
+
+.status-dot.present {
+    background: #22c55e;
+    box-shadow: 0 0 6px rgba(34,197,94,.5);
+}
+
+.status-dot.absent {
+    background: #ef4444;
+    box-shadow: 0 0 6px rgba(239,68,68,.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .container-wide {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .clay-header {
+        padding: 1rem;
+    }
+
+    .clay-header h1 {
+        font-size: 1.3rem;
+    }
+
+    th, td {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+    }
+
+    .hierarchy-nav {
+        flex-direction: column;
+    }
+}

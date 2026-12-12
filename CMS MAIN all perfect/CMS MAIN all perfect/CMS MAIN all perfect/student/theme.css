@@ -1,0 +1,79 @@
+:root {
+     /* Main Background & Text */
+     --bg-page: #f1f4f9;
+     /* Light bluish grey */
+     --text-main: #1e293b;
+     --text-muted: #64748b;
+
+     /* Sidebar colors */
+     --sidebar-bg: #3f3e5b;
+     /* Deeper purplish dark */
+     --sidebar-text: #ffffff;
+     --sidebar-text-muted: rgba(255, 255, 255, 0.7);
+
+     /* Accents */
+     --brand-primary: #3b82f6;
+     /* Purple/violet */
+     --brand-accent: #f97316;
+     /* Orange */
+     --brand-success: #10b981;
+     /* Green */
+     --brand-warning: #f59e0b;
+     /* Yellow/Orange */
+
+     /* Claymorphism Tokens */
+     --clay-light-bg: #f1f4f9;
+     --clay-light-shadow-outer: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+     --clay-light-shadow-inner: inset 4px 4px 8px #ffffff, inset -4px -4px 8px #d1d9e6;
+
+     --clay-inner-bg: #e8ecf3;
+     --clay-inner-shadow: inset 8px 8px 16px #c5cdd8, inset -8px -8px 16px #ffffff;
+
+     --clay-dark-bg: var(--sidebar-bg);
+     --clay-dark-shadow-outer: 8px 8px 16px #2a293f, -8px -8px 16px #545377;
+     --clay-dark-shadow-inner: inset 4px 4px 8px #545377, inset -4px -4px 8px #2a293f;
+
+     /* Radius */
+     --radius-round: 9999px;
+     --radius-lg: 24px;
+     --radius-md: 16px;
+     --radius-sm: 8px;
+}
+
+html,
+body {
+     height: 100%;
+}
+
+body {
+     font-family: 'Outfit', sans-serif;
+     background-color: var(--bg-page);
+     color: var(--text-main);
+     line-height: 1.5;
+     overflow-x: hidden;
+}
+
+/* Default text elements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+     color: var(--text-main);
+}
+
+/* Links */
+a {
+     color: var(--brand-primary);
+     text-decoration: none;
+}
+
+a:hover {
+     text-decoration: underline;
+}
+
+/* Utility */
+.hidden {
+     display: none !important;
+}

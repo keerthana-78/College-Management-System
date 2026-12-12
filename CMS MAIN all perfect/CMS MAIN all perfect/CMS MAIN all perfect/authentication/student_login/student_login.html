@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="PPG Institute of Technology - Student and Faculty Login Portal">
+    <meta name="theme-color" content="#818cf8">
+    <title>PPG Institute of Technology - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="student_login.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo-circle">
+                <img src="ppg logo main.jpeg" alt="PPG Logo">
+            </div>
+            <h2>PPG Institute of Technology</h2>
+            <h4>( An Autonomous Institution )</h4>
+        </div>
+
+        <!-- Role Toggle (Student / Faculty) -->
+        <div class="toggle-container" id="toggleContainer" role="tablist" aria-label="Login type selection">
+            <div class="toggle-slider" aria-hidden="true"></div>
+            <button type="button" class="toggle-btn active" id="studentBtn" role="tab" aria-selected="true"
+                aria-controls="studentForm" onclick="toggleForm('student')">Student</button>
+            <button type="button" class="toggle-btn" id="facultyBtn" role="tab" aria-selected="false"
+                aria-controls="facultyForm" onclick="toggleForm('faculty')">Faculty</button>
+        </div>
+
+        <!-- Student Login Form -->
+        <form id="studentForm" class="login-form" action="student_login.php" method="POST" role="tabpanel" aria-labelledby="studentBtn">
+            <div class="input-group">
+                <label for="studentUsername">Register Number</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-user' aria-hidden="true"></i>
+                    <input type="text" id="studentUsername" name="regno" placeholder="Enter your register number"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')" required autocomplete="username"
+                        inputmode="numeric">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="studentPassword">Password</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-lock-alt' aria-hidden="true"></i>
+                    <input type="password" id="studentPassword" name="password" placeholder="Enter your password"
+                        required autocomplete="current-password">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="studentSubmitBtn">
+                <span>Login as Student</span>
+                <i class='bx bx-right-arrow-alt' aria-hidden="true"></i>
+            </button>
+        </form>
+
+        <!-- Faculty Login Form -->
+        <form id="facultyForm" class="login-form" action="faculty_login.php" method="POST" style="display: none;" role="tabpanel" aria-labelledby="facultyBtn">
+            <div class="input-group">
+                <label for="role">Faculty Role</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-briefcase' aria-hidden="true"></i>
+                    <select id="role" name="role" required>
+                        <option value="HOD">HOD</option>
+                        <option value="FACULTY">FACULTY</option>
+                        <option value="COE">COE</option>
+                        <option value="ADVISER">ADVISER</option>
+                        <option value="MANAGEMENT">MANAGEMENT</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="facultyUsername">Mail ID</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-user' aria-hidden="true"></i>
+                    <input type="email" id="facultyUsername" name="email" placeholder="Enter your mail ID" required
+                        autocomplete="email">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="facultyPassword">Password</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-lock-alt' aria-hidden="true"></i>
+                    <input type="password" id="facultyPassword" name="password" placeholder="Enter your password"
+                        required autocomplete="current-password">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="facultySubmitBtn">
+                <span>Login as Faculty</span>
+                <i class='bx bx-right-arrow-alt' aria-hidden="true"></i>
+            </button>
+        </form>
+
+    </div>
+
+    <script src="student_login.js"></script>
+</body>
+
+</html>
